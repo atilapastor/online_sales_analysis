@@ -12,6 +12,18 @@ class ProductManager:
         if not isinstance(product, Product):
             raise TypeError("Može se dodati samo objekat klase Product.")
         self.products.append(product)
+
+    def remove_product(self, name):
+        """Uklanja proizvod prema imenu (bez razlike u velikim i malim slovima).
+
+        Vraća True ako je proizvod uklonjen, a False ako nije pronađen.
+        """
+        for product in self.products:
+            if product.name.lower() == name.lower():
+                self.products.remove(product)
+                return True
+        return False
+
     
     def display_all_products(self):
         """Prikazuje sve proizvode."""
