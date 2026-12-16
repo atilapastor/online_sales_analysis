@@ -24,12 +24,12 @@ class Cart:
                         item.update_quantity(new_quantity)
                         return
              
-                    if quantity > product.quantity:
-                        raise ValueError(
-                            f"Nedovoljno na stanju: '{product.name}' "
-                            f"(dostupno: {product.quantity})."
-                        )
-                    self.cart_items.append(Product(product.name, product.price, quantity))
+            if quantity > product.quantity:
+                raise ValueError(
+                    f"Nedovoljno na stanju: '{product.name}' "
+                    f"(dostupno: {product.quantity})."
+                )
+            self.cart_items.append(Product(product.name, product.price, quantity))
 
 
     def display_cart(self):

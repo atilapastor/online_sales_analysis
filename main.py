@@ -1,5 +1,7 @@
 from product import Product
 from product_manager import ProductManager
+from cart import Cart
+import random
 
 
 def main():
@@ -15,6 +17,17 @@ def main():
 
     print()
     manager.display_total_value()
+
+
+    cart = Cart()
+
+    for product in random.sample(manager.products, 3):
+        cart.add_to_cart(product, 1)
+    
+    print("\n=== Sadržaj korpe ===")
+    cart.display_cart()
+
+
 
 
 if __name__ == "__main__":
